@@ -1,14 +1,11 @@
 ﻿// See https://aka.ms/new-console-template for more information
-Dictionary<int,string> productos = new Dictionary<int, string>();
-productos.Add(1, "coca cola");
-productos.Add(2, "Pepsi");
-productos.Add(3, "Tortrix");
+Console.WriteLine("Hello, World!");
+Dictionary<string, double> estudiantes = new Dictionary<string, double>();
+estudiantes.Add("Carlos",74 );
+estudiantes.Add("María",88 );
+estudiantes.Add("Juan", 90);
 
-foreach (var pro in productos)
+foreach (var es in estudiantes)
 {
-    
-    
-        Console.WriteLine($"El producto con ID {pro.Key} es: {pro.Value}");
-    Console.ReadKey();
-    
+    Console.WriteLine($"El nombre del estudiante es:  { es.Key} y la nota es : {es.Value}" );
 }
