@@ -3,19 +3,25 @@ string respuesta = "";
 do
 {
     Console.Clear();
-    Dictionary<string, int> Usuario = new Dictionary<string, int>();
-    Usuario.Add("Carlos", 1523);
-    Usuario.Add( "Carla",14253);
-    Usuario.Add( "Vicky",1526);
-    Console.WriteLine("Ingrese el nombre del usuario:");
-    string id = (Console.ReadLine());
-    if (Usuario.ContainsKey(id))
+    Dictionary<int, string> estudiantes = new Dictionary<int, string>();
+    estudiantes.Add(1, "Carlos");
+    estudiantes.Add(2, "María");
+    estudiantes.Add(3, "Juan");
+    Console.WriteLine("Lista de estudiantes:");
+    foreach (var estudiante in estudiantes)
     {
-        Console.WriteLine("El usuario es: " +id+ " la contraseña es: " + Usuario[id]);
+        Console.WriteLine("ID: " + estudiante.Key + " Nombre: " + estudiante.Value);
     }
-    else
+
+    Console.WriteLine("Ingrese el ID del estudiante que desea eliminar:");
+    int eliiminar=int.Parse(Console.ReadLine());
+    estudiantes.Remove(eliiminar);
+
+    Console.WriteLine("Después de eliminar el estudiante :");
+
+    foreach (var estudiante in estudiantes)
     {
-        Console.WriteLine("El usuario no existe.");
+        Console.WriteLine("ID: " + estudiante.Key + " Nombre: " + estudiante.Value);
     }
     Console.WriteLine("desea buscar otro usurio ? si/no");
     respuesta = Console.ReadLine();
