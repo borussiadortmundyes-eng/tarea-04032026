@@ -1,14 +1,14 @@
 ﻿// See https://aka.ms/new-console-template for more information
-Dictionary<int, string> productos = new Dictionary<int, string>();
-productos.Add(1, "coca cola");
-productos.Add(2, "tortirx");
-productos.Add(3, "pepsi");
-productos.Add(4, "pachones");
-productos.Add(5, "borradores");
+Dictionary<int, string>ciudades = new Dictionary<int, string>();
+ciudades.Add(1, "Germany");
+ciudades.Add(2, "Spain");
+ciudades.Add(3, "Guatemala");
 
 
 
-foreach (var es in productos)
+
+foreach (var es in ciudades)
 {
-    Console.WriteLine($"Id: {es.Key} - Nombre: {es.Value}");
+    Console.WriteLine($"Id: {es.Key}");
+    Console.WriteLine($"  Nombre: {es.Value}");
 }
