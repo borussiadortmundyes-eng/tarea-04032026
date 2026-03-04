@@ -1,14 +1,18 @@
 ﻿// See https://aka.ms/new-console-template for more information
-Dictionary<int, string> productos = new Dictionary<int, string>();
-productos.Add(1, "coca cola");
-productos.Add(2, "tortirx");
-productos.Add(3, "pepsi");
-productos.Add(4, "pachones");
-productos.Add(5, "borradores");
+Dictionary<string, int> notas = new Dictionary<string, int>();
 
+notas.Add("Oscar", 90);
+notas.Add("Maria", 85);
+notas.Add("Juan", 95);
 
+double suma = 0;
 
-foreach (var es in productos)
+foreach (var estudiante in notas)
 {
-    Console.WriteLine($"Id: {es.Key} - Nombre: {es.Value}");
+    Console.WriteLine($"Estudiante: {estudiante.Key} - Nota: {estudiante.Value}");
+    suma += estudiante.Value;
 }
+
+double promedio = suma / notas.Count;
+
+Console.WriteLine($"Promedio general: {promedio}");
