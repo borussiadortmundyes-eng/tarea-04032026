@@ -1,11 +1,22 @@
 ﻿// See https://aka.ms/new-console-template for more information
-Console.WriteLine("Hello, World!");
-Dictionary<string, double> estudiantes = new Dictionary<string, double>();
-estudiantes.Add("Carlos",74 );
-estudiantes.Add("María",88 );
-estudiantes.Add("Juan", 90);
-
-foreach (var es in estudiantes)
+string respuesta = "";
+do
 {
-    Console.WriteLine($"El nombre del estudiante es:  { es.Key} y la nota es : {es.Value}" );
-}
+    Console.Clear();
+    Dictionary<int, string> ciudad = new Dictionary<int, string>();
+    ciudad.Add(1, "alemania");
+    ciudad.Add(2, "España");
+    ciudad.Add(3, "Holanda");
+    Console.WriteLine("Ingrese el ID del estudiante:");
+    int id = int.Parse(Console.ReadLine());
+    if (ciudad.ContainsKey(id))
+    {
+        Console.WriteLine("El codigo de la ciudad es: " + ciudad[id], " y el nombre de la ciudad es: " + ciudad.Values);
+    }
+    else
+    {
+        Console.WriteLine("El ID no existe.");
+    }
+    Console.WriteLine("desea buscar otra ciudad ? si/no");
+    respuesta = Console.ReadLine();
+}while (respuesta.ToLower() == "si"); Console.WriteLine("Gracias por usar el programa");
