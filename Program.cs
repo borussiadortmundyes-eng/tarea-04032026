@@ -1,23 +1,27 @@
 ﻿// See https://aka.ms/new-console-template for more information
 string respuesta = "";
-Dictionary<int, string> producto = new Dictionary<int, string>();
+Dictionary<int, string> empleado = new Dictionary<int, string>();
+empleado.Add(1, "Carlos");
+empleado.Add(2, "María");
+empleado.Add(3, "Juan");
 do
 {
     Console.Clear(); 
     Console.WriteLine("Ingrese el id del producto:");
     int id = int.Parse(Console.ReadLine());
-    if (producto.ContainsKey(id)==true)
+    if (empleado.ContainsKey(id)==true)
     {
-        Console.WriteLine("El codigo del producto ya existe.");
+        Console.WriteLine("Ingrese el cambio de nombre del empleado:");
+        string nombre = Console.ReadLine();
+        empleado[id]= nombre;
+      
     }
     else
     {
-        Console.WriteLine("Ingrese el nombre del producto:");
-        string nombre = Console.ReadLine();
-        producto.Add(id,nombre);         
-        
+        Console.WriteLine("El empledao no existe existe.");
+
     }
-    foreach (var item in producto)
+    foreach (var item in empleado)
     {
         Console.WriteLine($"id: {item.Key} - nombre: {item.Value}");
     }
