@@ -3,20 +3,20 @@ string respuesta = "";
 do
 {
     Console.Clear();
-    Dictionary<int, string> ciudad = new Dictionary<int, string>();
-    ciudad.Add(1, "alemania");
-    ciudad.Add(2, "España");
-    ciudad.Add(3, "Holanda");
-    Console.WriteLine("Ingrese el ID del estudiante:");
-    int id = int.Parse(Console.ReadLine());
-    if (ciudad.ContainsKey(id))
+    Dictionary<string, int> Usuario = new Dictionary<string, int>();
+    Usuario.Add("Carlos", 1523);
+    Usuario.Add( "Carla",14253);
+    Usuario.Add( "Vicky",1526);
+    Console.WriteLine("Ingrese el nombre del usuario:");
+    string id = (Console.ReadLine());
+    if (Usuario.ContainsKey(id))
     {
-        Console.WriteLine("El codigo de la ciudad es: " + ciudad[id], " y el nombre de la ciudad es: " + ciudad.Values);
+        Console.WriteLine("El usuario es: " +id+ " la contraseña es: " + Usuario[id]);
     }
     else
     {
-        Console.WriteLine("El ID no existe.");
+        Console.WriteLine("El usuario no existe.");
     }
-    Console.WriteLine("desea buscar otra ciudad ? si/no");
+    Console.WriteLine("desea buscar otro usurio ? si/no");
     respuesta = Console.ReadLine();
 }while (respuesta.ToLower() == "si"); Console.WriteLine("Gracias por usar el programa");
