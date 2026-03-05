@@ -1,17 +1,13 @@
 ﻿// See https://aka.ms/new-console-template for more information
-Dictionary<int, string>ciudades = new Dictionary<int, string>();
-ciudades.Add(1, "Guatemala");
-ciudades.Add(2, "Madrid");
-ciudades.Add(3, "Paris");
-ciudades.Add(4, "Berlin");
-ciudades.Add(5, "Roma");
-Console.WriteLine("codigos de las ciudades:");
-foreach (var c in ciudades.Keys)
+Dictionary<int, string> empleados = new Dictionary<int, string>();
+
+empleados.Add(1, "Oscar");
+empleados.Add(2, "Romeo");
+empleados.Add(3, "Angela");
+empleados.Add(4, "Vicky");
+empleados.Add(5, "Enrique");
+
+foreach (var emp in empleados)
 {
-    Console.Write(c + " ");
-}
-Console.WriteLine("ciudades:");
-foreach (var c in ciudades.Values)
-{
-    Console.Write(c + " ");
+    Console.WriteLine("ID: " + emp.Key + " Nombre: " + emp.Value);
 }
