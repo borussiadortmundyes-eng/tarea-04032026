@@ -5,7 +5,7 @@ class Program
 {
     static void Main(string[] args)
     {
-        Dictionary<int,( string estudiante, double nota ) > estudiantes = new Dictionary<int,( string, double)>();
+        Dictionary<int,( string estudiante, double edad,string carrera ) > estudiantes = new Dictionary<int,( string, double,string)>();
         int opcion;
 
         do
@@ -13,7 +13,7 @@ class Program
             Console.Clear();
             Console.WriteLine("1. Agregar estudiante");
             Console.WriteLine("2. eliminar estudiante");
-            Console.WriteLine("3. modificar nota");
+            Console.WriteLine("3. modificar edad");
             Console.WriteLine("4. Mostrar notas");
             Console.WriteLine("5. Salir");
             Console.Write("Seleccione una opcion: ");
@@ -36,10 +36,12 @@ class Program
 
                         Console.Write("Ingrese nombre del producto: ");
                         string nombre = Console.ReadLine();
-                        Console.Write("Ingrese nota del estudiante: ");
-                        double notas = double.Parse (Console.ReadLine());
-                       estudiantes.Add(id,( nombre,notas));
-                        Console.WriteLine("producto agregado.");
+                        Console.Write("Ingrese edad del estudiante: ");
+                        double edad = double.Parse (Console.ReadLine());
+                            Console.Write("Ingrese carrera del estudiante: ");
+                        string carrera = Console.ReadLine();
+                        estudiantes.Add(id,( nombre,edad,carrera));
+                        Console.WriteLine("estudiante agregado.");
                     }
                     Console.ReadKey();
                     break;
@@ -66,10 +68,11 @@ class Program
                     id = int.Parse(Console.ReadLine());
                     if (estudiantes.ContainsKey(id))
                     {
-                        Console.Write("Ingrese nueva nota: ");
+                        Console.Write("Ingrese nueva edad: ");
                         double nuevanotas = double.Parse(Console.ReadLine());
                         var estudianteactual = estudiantes[id];
-                        estudiantes[id] =(estudianteactual.estudiante, nuevanotas);
+                        var nuevacarrera = estudianteactual.carrera;
+                        estudiantes[id] =(estudianteactual.estudiante, nuevanotas,estudianteactual.carrera);
                         Console.WriteLine("se ha cambiado correctamente");
                         Console.ReadKey();
                         break;
@@ -87,7 +90,7 @@ class Program
 
                     foreach (var est in estudiantes)
                     {
-                        Console.WriteLine("ID: " + est.Key + " Nombre: " + est.Value.estudiante + "notas es: " + est.Value.nota);
+                        Console.WriteLine("ID: " + est.Key + " Nombre: " + est.Value.estudiante + " eda es:  " + est.Value.edad + " carrera del estudiante " + est.Value.carrera);
                     }
                     Console.ReadKey();
                     Console.WriteLine();
