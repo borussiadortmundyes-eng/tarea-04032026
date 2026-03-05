@@ -1,13 +1,56 @@
-﻿// See https://aka.ms/new-console-template for more information
-Dictionary<int, string> empleados = new Dictionary<int, string>();
+﻿using System;
+using System.Collections.Generic;
 
-empleados.Add(1, "Oscar");
-empleados.Add(2, "Romeo");
-empleados.Add(3, "Angela");
-empleados.Add(4, "Vicky");
-empleados.Add(5, "Enrique");
-
-foreach (var emp in empleados)
+class Program
 {
-    Console.WriteLine("ID: " + emp.Key + " Nombre: " + emp.Value);
+    static void Main(string[] args)
+    {
+        Dictionary<int, string> estudiantes = new Dictionary<int, string>();
+        int opcion;
+
+        do
+        {
+            Console.Clear();
+            Console.WriteLine("1. Agregar estudiante");
+            Console.WriteLine("2. Mostrar estudiantes");
+            Console.WriteLine("3. Salir");
+            Console.Write("Seleccione una opcion: ");
+
+            opcion = int.Parse(Console.ReadLine());
+
+            switch (opcion)
+            {
+                case 1:
+                    Console.Write("Ingrese ID del estudiante: ");
+                    int id = int.Parse(Console.ReadLine());
+
+                    Console.Write("Ingrese nombre del estudiante: ");
+                    string nombre = Console.ReadLine();
+
+                    estudiantes.Add(id, nombre);
+                    Console.WriteLine("Estudiante agregado.");
+                    break;
+
+                case 2:
+                    Console.WriteLine("Lista de estudiantes:");
+
+                    foreach (var est in estudiantes)
+                    {
+                        Console.WriteLine("ID: " + est.Key + " Nombre: " + est.Value);
+                    }
+
+                    Console.WriteLine();
+                    break;
+
+                case 3:
+                    Console.WriteLine("Saliendo del programa...");
+                    break;
+
+                default:
+                    Console.WriteLine("Opcion no valida");
+                    break;
+            }
+
+        } while (opcion != 3);
+    }
 }
